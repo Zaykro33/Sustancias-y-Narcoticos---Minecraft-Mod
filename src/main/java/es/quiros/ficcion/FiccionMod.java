@@ -21,12 +21,12 @@ public final class FiccionMod implements ModInitializer {
         ModBlocks.register();
         ModItems.register();
         DrugcraftContent.register();
-        StationRecipeRegistry.registerDefaults();
+        StationRecipeRegistry.register();
         ModBlockEntities.register();
         ModScreenHandlers.register();
         DrugcraftLoot.register();
         DrugcraftWorldGen.register();
-        DrugcraftInteractions.register();
+        DrugcraftInteractions.registerServer();
         DrugcraftEvents.register();
         LOGGER.info("Drugcraft: contenido, estaciones y sistemas jugables registrados.");
     }

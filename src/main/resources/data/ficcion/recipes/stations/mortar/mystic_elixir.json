@@ -1,0 +1,25 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mortero",
+  "time_ticks": 160,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:flor_mistica"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:elixir_mistico"
+  },
+  "byproduct": {
+    "item": "minecraft:bucket"
+  }
+}

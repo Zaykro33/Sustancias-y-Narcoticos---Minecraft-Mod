@@ -27,6 +27,7 @@ public final class FiccionClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        DrugcraftClientInteractions.register();
         HandledScreens.register(ModScreenHandlers.CIGARETTE_TABLE, MachineScreen::new);
         HandledScreens.register(ModScreenHandlers.MIXING_TABLE, MachineScreen::new);
         HandledScreens.register(ModScreenHandlers.STATIONS, StationScreen::new);

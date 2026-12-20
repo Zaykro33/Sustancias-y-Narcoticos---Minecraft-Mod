@@ -1,0 +1,23 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_mezclas_avanzadas",
+  "time_ticks": 140,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:porro_de_kriptohuana"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:carne_de_reencarnacion"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "copy_input": 0,
+    "modifier": "morph"
+  }
+}

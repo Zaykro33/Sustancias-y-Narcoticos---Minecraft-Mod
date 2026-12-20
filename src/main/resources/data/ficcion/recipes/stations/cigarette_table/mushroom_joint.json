@@ -1,0 +1,16 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_cigarrillos",
+  "time_ticks": 100,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:seta_mistica"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:cigarrillo_de_seta"
+  }
+}

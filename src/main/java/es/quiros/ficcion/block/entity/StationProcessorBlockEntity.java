@@ -53,7 +53,7 @@ public final class StationProcessorBlockEntity extends BlockEntity implements In
     public int getProgress() { return progress; }
     public PropertyDelegate getPropertyDelegate() { return properties; }
 
-    private StationRecipe currentRecipe() { return StationRecipeRegistry.find(kind, this); }
+    private StationRecipe currentRecipe() { return StationRecipeRegistry.find(world, kind, this); }
 
     public static void tick(World world, BlockPos pos, BlockState state, StationProcessorBlockEntity station) {
         if (world.isClient) return;
@@ -132,7 +132,7 @@ public final class StationProcessorBlockEntity extends BlockEntity implements In
                 && player.squaredDistanceTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
     }
     @Override public boolean isValid(int slot, ItemStack stack) {
-        return slot >= 0 && slot < 4 && StationRecipeRegistry.accepts(kind, slot, stack);
+        return slot >= 0 && slot < 4 && StationRecipeRegistry.accepts(world, kind, slot, stack);
     }
     @Override public void clear() { inventory.clear(); progress = 0; markDirty(); }
 

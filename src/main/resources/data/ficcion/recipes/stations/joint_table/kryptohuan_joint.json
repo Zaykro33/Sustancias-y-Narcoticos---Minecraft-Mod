@@ -1,0 +1,16 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_porros",
+  "time_ticks": 140,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:lechuga_radiactiva"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:porro_de_kriptohuana"
+  }
+}

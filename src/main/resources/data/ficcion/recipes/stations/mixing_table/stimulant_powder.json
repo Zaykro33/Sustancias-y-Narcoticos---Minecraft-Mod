@@ -1,0 +1,22 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_mezclas",
+  "time_ticks": 100,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:bayas_efervescentes"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:polvos_de_mezcla"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:polvo_efervescente"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_modificacion_adn",
+  "time_ticks": 240,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:mutton"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:beef"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:porkchop"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:egg"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:carne_de_reencarnacion"
+  }
+}

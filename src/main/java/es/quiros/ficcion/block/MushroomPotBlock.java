@@ -80,7 +80,8 @@ public final class MushroomPotBlock extends BlockWithEntity implements BlockEnti
             if (!world.isClient) {
                 pot.harvest();
                 ItemStack crop = new ItemStack(ModItems.MAGIC_MUSHROOM, 2);
-                if (!player.getInventory().insertStack(crop.copy())) dropStack(world, pos, crop);
+                giveOrDrop(player, world, pos, crop);
+                giveOrDrop(player, world, pos, new ItemStack(ModItems.MUSHROOM_SEEDS));
                 player.sendMessage(Text.translatable("message.ficcion.harvested"), true);
             }
             return ActionResult.success(world.isClient);
@@ -93,14 +94,20 @@ public final class MushroomPotBlock extends BlockWithEntity implements BlockEnti
         return ActionResult.PASS;
     }
 
+    private void giveOrDrop(PlayerEntity player, World world, BlockPos pos, ItemStack stack) {
+        if (!player.getInventory().insertStack(stack) && !stack.isEmpty()) Block.dropStack(world, pos, stack);
+    }
+
     @Override
     public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.isOf(newState.getBlock())) {
             if (!world.isClient && world.getBlockEntity(pos) instanceof MushroomPotBlockEntity pot && pot.hasPlant()) {
-                ItemStack recovery = pot.isMature()
-                        ? new ItemStack(ModItems.MAGIC_MUSHROOM, 2)
-                        : new ItemStack(ModItems.MUSHROOM_SEEDS);
-                Block.dropStack(world, pos, recovery);
+                if (pot.isMature()) {
+                    Block.dropStack(world, pos, new ItemStack(ModItems.MAGIC_MUSHROOM, 2));
+                    Block.dropStack(world, pos, new ItemStack(ModItems.MUSHROOM_SEEDS));
+                } else {
+                    Block.dropStack(world, pos, new ItemStack(ModItems.MUSHROOM_SEEDS));
+                }
             }
             super.onStateReplaced(state, world, pos, newState, moved);
         }

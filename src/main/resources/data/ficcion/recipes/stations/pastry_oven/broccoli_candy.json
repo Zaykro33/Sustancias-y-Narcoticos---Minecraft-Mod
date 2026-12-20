@@ -1,0 +1,22 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "horno_de_reposteria",
+  "time_ticks": 160,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:brocoli"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:caramelo_paranormal_brocoli"
+  }
+}

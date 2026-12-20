@@ -218,6 +218,8 @@ public final class DrugcraftContent {
 
     public static Item stationItem(StationKind kind) {
         return switch (kind) {
+            case CIGARETTE_TABLE -> es.quiros.ficcion.item.ModItems.CIGARETTE_TABLE;
+            case MIXING_TABLE -> es.quiros.ficcion.item.ModItems.MIXING_TABLE;
             case MORTAR -> MORTAR_ITEM;
             case PASTRY_OVEN -> PASTRY_OVEN_ITEM;
             case ADVANCED_MIXER -> ADVANCED_MIXER_ITEM;

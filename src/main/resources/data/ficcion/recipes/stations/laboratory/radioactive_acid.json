@@ -1,0 +1,19 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_laboratorio",
+  "time_ticks": 200,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:liquido_nuclear"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:acido_radiactivo"
+  },
+  "byproduct": {
+    "item": "minecraft:glass_bottle"
+  }
+}

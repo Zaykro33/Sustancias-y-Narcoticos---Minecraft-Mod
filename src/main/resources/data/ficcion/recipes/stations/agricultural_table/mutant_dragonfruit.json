@@ -1,0 +1,22 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_mezclas_agricolas",
+  "time_ticks": 160,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:fruta_del_dragon"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:lefilla_de_caballo"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "ficcion:fruta_dragon_mutante"
+  }
+}

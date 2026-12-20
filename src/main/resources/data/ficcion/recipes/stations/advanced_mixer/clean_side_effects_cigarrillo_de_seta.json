@@ -1,0 +1,23 @@
+{
+  "type": "ficcion:station_processing",
+  "station": "mesa_de_mezclas_avanzadas",
+  "time_ticks": 100,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "ficcion:cigarrillo_de_seta"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "ficcion:lefilla_de_caballo"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "copy_input": 0,
+    "modifier": "clean_side_effects"
+  }
+}
