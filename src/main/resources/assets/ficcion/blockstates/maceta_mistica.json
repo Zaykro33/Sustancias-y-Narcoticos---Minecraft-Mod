@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "ficcion:block/maceta_mistica_age0"
+    },
+    "age=1": {
+      "model": "ficcion:block/maceta_mistica_age1"
+    },
+    "age=2": {
+      "model": "ficcion:block/maceta_mistica_age2"
+    },
+    "age=3": {
+      "model": "ficcion:block/maceta_mistica_age3"
+    }
+  }
+}

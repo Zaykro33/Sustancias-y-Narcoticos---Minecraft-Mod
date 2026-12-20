@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ficcion",
+  "version": "${version}",
+  "name": "Ficción: sabores y cultivos",
+  "description": "Un pequeño mod de fantasía con vapers de sabores, cultivos y estaciones de procesamiento propias.",
+  "authors": ["Quirós"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["es.quiros.ficcion.FiccionMod"],
+    "client": ["es.quiros.ficcion.client.FiccionClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}
