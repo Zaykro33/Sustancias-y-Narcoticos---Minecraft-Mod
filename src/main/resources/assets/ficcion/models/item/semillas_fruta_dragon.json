@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ficcion:item/semillas_fruta_dragon"
+  }
+}

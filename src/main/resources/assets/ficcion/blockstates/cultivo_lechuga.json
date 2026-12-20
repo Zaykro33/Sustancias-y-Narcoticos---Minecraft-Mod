@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "ficcion:block/cultivo_lechuga_age0"
+    },
+    "age=1": {
+      "model": "ficcion:block/cultivo_lechuga_age1"
+    },
+    "age=2": {
+      "model": "ficcion:block/cultivo_lechuga_age2"
+    },
+    "age=3": {
+      "model": "ficcion:block/cultivo_lechuga_age3"
+    },
+    "age=4": {
+      "model": "ficcion:block/cultivo_lechuga_age4"
+    },
+    "age=5": {
+      "model": "ficcion:block/cultivo_lechuga_age5"
+    },
+    "age=6": {
+      "model": "ficcion:block/cultivo_lechuga_age6"
+    },
+    "age=7": {
+      "model": "ficcion:block/cultivo_lechuga_age7"
+    }
+  }
+}

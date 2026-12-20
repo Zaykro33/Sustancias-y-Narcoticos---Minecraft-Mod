@@ -7,6 +7,7 @@
   "authors": ["Quirós"],
   "license": "All-Rights-Reserved",
   "environment": "*",
+  "mixins": ["ficcion.mixins.json"],
   "entrypoints": {
     "main": ["es.quiros.ficcion.FiccionMod"],
     "client": ["es.quiros.ficcion.client.FiccionClient"]

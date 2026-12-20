@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "ficcion:block/planton_limonero_age3"
+  }
+}

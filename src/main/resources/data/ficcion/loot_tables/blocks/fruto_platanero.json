@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ficcion:platano"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "ficcion:fruto_platanero",
+          "properties": {
+            "age": "7"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package es.quiros.ficcion;
 
 import es.quiros.ficcion.block.ModBlockEntities;
 import es.quiros.ficcion.block.ModBlocks;
+import es.quiros.ficcion.block.StationRecipeRegistry;
 import es.quiros.ficcion.effect.ModEffects;
 import es.quiros.ficcion.item.ModItems;
 import es.quiros.ficcion.screen.ModScreenHandlers;
@@ -15,11 +16,18 @@ public final class FiccionMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        DrugcraftConfig.load();
         ModEffects.register();
         ModBlocks.register();
         ModItems.register();
+        DrugcraftContent.register();
+        StationRecipeRegistry.registerDefaults();
         ModBlockEntities.register();
         ModScreenHandlers.register();
-        LOGGER.info("El mod Ficción está listo: objetos y efectos de fantasía registrados.");
+        DrugcraftLoot.register();
+        DrugcraftWorldGen.register();
+        DrugcraftInteractions.register();
+        DrugcraftEvents.register();
+        LOGGER.info("Drugcraft: contenido, estaciones y sistemas jugables registrados.");
     }
 }

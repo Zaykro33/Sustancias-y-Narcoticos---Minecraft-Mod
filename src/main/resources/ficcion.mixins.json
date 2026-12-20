@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "refmap": "ficcion-refmap.json",
+  "package": "es.quiros.ficcion.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "PlayerMorphRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

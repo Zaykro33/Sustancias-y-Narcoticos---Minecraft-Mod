@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "ficcion:block/planton_fruta_dragon_age4"
+  }
+}

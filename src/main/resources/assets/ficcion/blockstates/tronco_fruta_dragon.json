@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ficcion:block/tronco_fruta_dragon"
+    },
+    "axis=x": {
+      "model": "ficcion:block/tronco_fruta_dragon",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ficcion:block/tronco_fruta_dragon",
+      "x": 90
+    }
+  }
+}

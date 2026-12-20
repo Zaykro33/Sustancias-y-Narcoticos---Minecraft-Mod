@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "ficcion:block/cultivo_pimiento_picante_age7"
+  }
+}

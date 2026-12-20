@@ -1,0 +1,11 @@
+{
+  "nuclear_boom": {
+    "sounds": [
+      {
+        "name": "ficcion:nuclear_boom",
+        "volume": 1.0,
+        "pitch": 0.72
+      }
+    ]
+  }
+}

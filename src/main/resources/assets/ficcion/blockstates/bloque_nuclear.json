@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_liquid=true": {
+      "model": "ficcion:block/bloque_nuclear_lleno"
+    },
+    "has_liquid=false": {
+      "model": "ficcion:block/bloque_nuclear_vacio"
+    }
+  }
+}

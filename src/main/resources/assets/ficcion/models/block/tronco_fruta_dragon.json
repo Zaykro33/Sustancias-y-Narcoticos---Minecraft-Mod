@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "ficcion:block/tronco_fruta_dragon_side",
+    "end": "ficcion:block/tronco_fruta_dragon_top"
+  }
+}

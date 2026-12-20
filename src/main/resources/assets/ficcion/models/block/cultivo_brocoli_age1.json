@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "ficcion:block/cultivo_brocoli_age1"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "primed=false": {
+      "model": "ficcion:block/mega_tnt"
+    },
+    "primed=true": {
+      "model": "ficcion:block/mega_tnt",
+      "x": 180
+    }
+  }
+}

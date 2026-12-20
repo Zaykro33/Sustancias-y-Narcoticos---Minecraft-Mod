@@ -12,10 +12,10 @@ public final class ModScreenHandlers {
     public static final ScreenHandlerType<MachineScreenHandler> MIXING_TABLE =
             ScreenHandlerRegistry.registerExtended(new Identifier(FiccionMod.MOD_ID, "mesa_de_mezclas"),
                     (syncId, playerInventory, buf) -> new MachineScreenHandler(syncId, playerInventory, buf, true));
+    public static final ScreenHandlerType<StationScreenHandler> STATIONS =
+            ScreenHandlerRegistry.registerExtended(new Identifier(FiccionMod.MOD_ID, "estaciones_drugcraft"),
+                    StationScreenHandler::new);
 
     private ModScreenHandlers() { }
-
-    public static void register() {
-        FiccionMod.LOGGER.info("Registrando pantallas de las mesas");
-    }
+    public static void register() { FiccionMod.LOGGER.info("Pantallas de las estaciones registradas"); }
 }

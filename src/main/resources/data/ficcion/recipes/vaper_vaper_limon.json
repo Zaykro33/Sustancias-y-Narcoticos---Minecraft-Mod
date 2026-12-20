@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CRC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    },
+    "R": {
+      "item": "ficcion:recarga_vaper_limon"
+    }
+  },
+  "result": {
+    "item": "ficcion:vaper_limon",
+    "count": 1
+  }
+}

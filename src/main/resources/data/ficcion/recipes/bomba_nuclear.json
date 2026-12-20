@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "ficcion:hiper_tnt"
+    }
+  },
+  "result": {
+    "item": "ficcion:bomba_nuclear",
+    "count": 1
+  }
+}

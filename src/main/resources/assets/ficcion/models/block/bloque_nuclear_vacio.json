@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ficcion:block/bloque_nuclear_vacio"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "ficcion:block/cultivo_lechuga_radiactiva_age3"
+  }
+}

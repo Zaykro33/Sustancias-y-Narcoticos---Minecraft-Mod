@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ficcion:block/tronco_platanero"
+    },
+    "axis=x": {
+      "model": "ficcion:block/tronco_platanero",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ficcion:block/tronco_platanero",
+      "x": 90
+    }
+  }
+}

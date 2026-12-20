@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BLB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "L": {
+      "item": "ficcion:liquido_nuclear"
+    }
+  },
+  "result": {
+    "item": "ficcion:spray_nuclear",
+    "count": 1
+  }
+}

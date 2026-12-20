@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "ficcion:polvos_de_mezcla" },
+    { "item": "ficcion:pimiento_picante" }
+  ],
+  "result": {
+    "item": "ficcion:polvos_picantes",
+    "count": 1
+  }
+}

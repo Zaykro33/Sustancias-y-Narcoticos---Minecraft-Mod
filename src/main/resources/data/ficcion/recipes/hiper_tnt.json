@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "ficcion:mega_tnt"
+    }
+  },
+  "result": {
+    "item": "ficcion:hiper_tnt",
+    "count": 1
+  }
+}
