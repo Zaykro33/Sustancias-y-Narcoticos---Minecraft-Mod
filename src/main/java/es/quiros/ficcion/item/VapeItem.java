@@ -19,7 +19,7 @@ public final class VapeItem extends Item {
     private final Flavour flavour;
 
     public VapeItem(Settings settings, Flavour flavour) {
-        super(settings.maxCount(1));
+        super(settings);
         this.flavour = flavour;
     }
 
