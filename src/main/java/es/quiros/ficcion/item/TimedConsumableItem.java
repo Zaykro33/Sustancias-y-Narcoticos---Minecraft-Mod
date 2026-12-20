@@ -45,7 +45,7 @@ public final class TimedConsumableItem extends Item {
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         if (!world.isClient) {
             if (kind == Kind.MUSHROOM) {
-                user.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 20 * 18, 0));
+                user.addStatusEffect(new StatusEffectInstance(ModEffects.MUSHROOM_TRIP, 20 * 28, 0));
                 user.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 20 * 45, 2));
             } else {
                 user.addStatusEffect(new StatusEffectInstance(ModEffects.OVERLOAD, 20 * 30, 0));

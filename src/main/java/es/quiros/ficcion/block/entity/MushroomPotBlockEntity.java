@@ -1,10 +1,14 @@
 package es.quiros.ficcion.block.entity;
 
 import es.quiros.ficcion.block.MushroomPotBlock;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.listener.ClientPlayPacketListener;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -25,6 +29,10 @@ public final class MushroomPotBlockEntity extends BlockEntity {
         return planted && growthTicks >= GROWTH_TICKS;
     }
 
+    public int getGrowthPercent() {
+        return planted ? Math.min(100, growthTicks * 100 / GROWTH_TICKS) : 0;
+    }
+
     public void plantSeed() {
         planted = true;
         growthTicks = 0;
@@ -39,12 +47,21 @@ public final class MushroomPotBlockEntity extends BlockEntity {
         syncStage();
     }
 
+    public void accelerate() {
+        if (!planted || isMature()) return;
+        growthTicks = Math.min(GROWTH_TICKS, growthTicks + GROWTH_TICKS / 4);
+        markDirty();
+        syncStage();
+    }
+
     public static void tick(World world, BlockPos pos, BlockState state, MushroomPotBlockEntity pot) {
         if (!pot.planted || pot.growthTicks >= GROWTH_TICKS) return;
         pot.growthTicks++;
-        if (pot.growthTicks % 5 == 0) pot.markDirty();
         if (pot.growthTicks % (GROWTH_TICKS / 3) == 0 || pot.growthTicks == GROWTH_TICKS) {
             pot.syncStage();
+        } else if (pot.growthTicks % 10 == 0) {
+            pot.markDirty();
+            pot.syncClient();
         }
     }
 
@@ -55,7 +72,24 @@ public final class MushroomPotBlockEntity extends BlockEntity {
         if (current.get(MushroomPotBlock.AGE) != stage) {
             world.setBlockState(pos, current.with(MushroomPotBlock.AGE, stage), 3);
         }
-        world.updateListeners(pos, current, world.getBlockState(pos), 3);
+        markDirty();
+        syncClient();
+    }
+
+    private void syncClient() {
+        if (world == null || world.isClient) return;
+        BlockState state = world.getBlockState(pos);
+        world.updateListeners(pos, state, state, Block.NOTIFY_LISTENERS);
+    }
+
+    @Override
+    public Packet<ClientPlayPacketListener> toUpdatePacket() {
+        return BlockEntityUpdateS2CPacket.create(this);
+    }
+
+    @Override
+    public NbtCompound toInitialChunkDataNbt() {
+        return createNbt();
     }
 
     @Override

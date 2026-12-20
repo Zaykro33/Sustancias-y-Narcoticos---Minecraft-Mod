@@ -18,6 +18,11 @@ public final class ModEffects {
                             "a11ce000-0000-4000-8000-000000000001",
                             4.0, EntityAttributeModifier.Operation.ADDITION));
 
+    public static final StatusEffect MUSHROOM_TRIP = Registry.register(
+            Registries.STATUS_EFFECT,
+            new Identifier(FiccionMod.MOD_ID, "viaje_cromatico"),
+            new StatusEffect(StatusEffectCategory.HARMFUL, 0xEF58D5) { });
+
     private ModEffects() { }
 
     public static void register() {

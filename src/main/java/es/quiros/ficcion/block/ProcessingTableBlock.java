@@ -2,6 +2,7 @@ package es.quiros.ficcion.block;
 
 import es.quiros.ficcion.block.entity.ProcessingTableBlockEntity;
 import net.minecraft.block.BlockEntityProvider;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
@@ -25,6 +26,11 @@ public final class ProcessingTableBlock extends BlockWithEntity implements Block
 
     public boolean isMixing() {
         return mixing;
+    }
+
+    @Override
+    public BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
     }
 
     @Override

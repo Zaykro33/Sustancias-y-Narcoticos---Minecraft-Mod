@@ -2,8 +2,9 @@ package es.quiros.ficcion.block;
 
 import es.quiros.ficcion.block.entity.MushroomPotBlockEntity;
 import es.quiros.ficcion.item.ModItems;
-import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockEntityProvider;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
@@ -11,6 +12,7 @@ import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.text.Text;
@@ -26,6 +28,11 @@ public final class MushroomPotBlock extends BlockWithEntity implements BlockEnti
     public MushroomPotBlock(Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(AGE, 0));
+    }
+
+    @Override
+    public BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
     }
 
     @Override
@@ -50,6 +57,16 @@ public final class MushroomPotBlock extends BlockWithEntity implements BlockEnti
         if (!(raw instanceof MushroomPotBlockEntity pot)) return ActionResult.PASS;
         ItemStack held = player.getStackInHand(hand);
 
+        if (held.isOf(Items.BONE_MEAL)) {
+            if (!pot.hasPlant() || pot.isMature()) return ActionResult.PASS;
+            if (!world.isClient) {
+                if (!player.getAbilities().creativeMode) held.decrement(1);
+                pot.accelerate();
+                player.sendMessage(Text.translatable("message.ficcion.bone_meal_boosted", pot.getGrowthPercent()), true);
+            }
+            return ActionResult.success(world.isClient);
+        }
+
         if (!pot.hasPlant() && held.isOf(ModItems.MUSHROOM_SEEDS)) {
             if (!world.isClient) {
                 if (!player.getAbilities().creativeMode) held.decrement(1);
@@ -70,7 +87,7 @@ public final class MushroomPotBlock extends BlockWithEntity implements BlockEnti
         }
 
         if (pot.hasPlant()) {
-            if (!world.isClient) player.sendMessage(Text.translatable("message.ficcion.growing"), true);
+            if (!world.isClient) player.sendMessage(Text.translatable("message.ficcion.growing", pot.getGrowthPercent()), true);
             return ActionResult.success(world.isClient);
         }
         return ActionResult.PASS;

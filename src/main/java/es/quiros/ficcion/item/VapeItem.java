@@ -39,6 +39,7 @@ public final class VapeItem extends Item {
                 serverWorld.spawnParticles(ParticleTypes.CLOUD, user.getX(), user.getEyeY() - 0.15,
                         user.getZ(), 8, 0.18, 0.12, 0.18, colour * 0.02);
             }
+            stack.damage(1, user, entity -> entity.sendToolBreakStatus(hand));
         }
         user.getItemCooldownManager().set(this, 50);
         user.incrementStat(Stats.USED.getOrCreateStat(this));

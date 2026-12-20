@@ -15,9 +15,10 @@ import net.minecraft.util.Identifier;
 import net.minecraft.village.TradeOffer;
 
 public final class ModItems {
-    public static final Item VAPE_WATERMELON = register("vaper_sandia", new VapeItem(new Item.Settings(), VapeItem.Flavour.WATERMELON));
-    public static final Item VAPE_BERRY = register("vaper_frutos_del_bosque", new VapeItem(new Item.Settings(), VapeItem.Flavour.BERRY));
-    public static final Item VAPE_LEMON = register("vaper_limon", new VapeItem(new Item.Settings(), VapeItem.Flavour.LEMON));
+    public static final Item VAPE_WATERMELON = register("vaper_sandia", new VapeItem(new Item.Settings().maxDamage(80), VapeItem.Flavour.WATERMELON));
+    public static final Item VAPE_BERRY = register("vaper_frutos_del_bosque", new VapeItem(new Item.Settings().maxDamage(80), VapeItem.Flavour.BERRY));
+    public static final Item VAPE_LEMON = register("vaper_limon", new VapeItem(new Item.Settings().maxDamage(80), VapeItem.Flavour.LEMON));
+    public static final Item VAPE_REFILL = register("recarga_vaper", new VapeRefillItem(new Item.Settings().maxCount(16)));
     public static final Item MUSHROOM_SEEDS = register("semillas_misticas", new Item(new Item.Settings()));
     public static final Item MAGIC_MUSHROOM = register("seta_mistica", new Item(new Item.Settings()));
     public static final Item MUSHROOM_JOINT = register("cigarrillo_de_seta", new TimedConsumableItem(new Item.Settings().maxCount(16), TimedConsumableItem.Kind.MUSHROOM));
@@ -48,7 +49,10 @@ public final class ModItems {
             entries.add(MUSHROOM_SEEDS);
             entries.add(NARCOTIC_BERRIES);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> entries.add(MIXING_POWDER));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
+            entries.add(MIXING_POWDER);
+            entries.add(VAPE_REFILL);
+        });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.add(MUSHROOM_POT);
             entries.add(CIGARETTE_TABLE);
@@ -61,6 +65,16 @@ public final class ModItems {
                     new ItemStack(MUSHROOM_SEEDS, 1), 5, 3, 0.05f));
             factories.add((trader, random) -> new TradeOffer(new ItemStack(Items.EMERALD, 3),
                     new ItemStack(MIXING_POWDER, 2), 4, 4, 0.05f));
+            factories.add((trader, random) -> new TradeOffer(new ItemStack(Items.EMERALD, 3),
+                    new ItemStack(VAPE_REFILL, 1), 6, 4, 0.05f));
+        });
+        TradeOfferHelper.registerWanderingTraderOffers(2, factories -> {
+            factories.add((trader, random) -> new TradeOffer(new ItemStack(Items.EMERALD, 5),
+                    new ItemStack(VAPE_WATERMELON, 1), 4, 5, 0.05f));
+            factories.add((trader, random) -> new TradeOffer(new ItemStack(Items.EMERALD, 5),
+                    new ItemStack(VAPE_BERRY, 1), 4, 5, 0.05f));
+            factories.add((trader, random) -> new TradeOffer(new ItemStack(Items.EMERALD, 5),
+                    new ItemStack(VAPE_LEMON, 1), 4, 5, 0.05f));
         });
         FiccionMod.LOGGER.info("Registrando items de Ficción");
     }
